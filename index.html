@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Kalkulator Multi-Fitur 3D</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="dark" data-mode="desimal">
+  <div class="app-shell">
+    <!-- Drawer & Backdrop Menu Garis 3 -->
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+    <aside class="nav-drawer" id="nav-drawer" aria-label="Menu Samping" aria-hidden="true">
+      <div class="drawer-header">
+        <span class="drawer-title">Menu Kalkulator</span>
+        <button type="button" class="drawer-close" id="drawer-close" aria-label="Tutup Menu">✕</button>
+      </div>
+      <div class="drawer-section">
+        <div class="drawer-label">Mode Fitur</div>
+        <button type="button" class="drawer-link" data-jump-tab="kalkulator">Kalkulator</button>
+        <button type="button" class="drawer-link" data-jump-tab="emas">Kalkulator Emas</button>
+        <button type="button" class="drawer-link" data-jump-tab="diskon">Kalkulator Diskon</button>
+        <button type="button" class="drawer-link" data-jump-tab="cicilan">Kalkulator Cicilan</button>
+        <button type="button" class="drawer-link" data-jump-tab="warna">Sarang Lebah Warna</button>
+      </div>
+      <div class="drawer-section drawer-history">
+        <div class="drawer-history-head">
+          <span class="drawer-label">Riwayat</span>
+          <button type="button" class="clear-history-btn" id="clear-history-btn">Hapus</button>
+        </div>
+        <ul class="history-list" id="history-list">
+          <li class="history-empty">Belum ada riwayat.</li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Header: Sakelar Tema MURNI untuk warna Gelap / Terang -->
+    <header class="app-header">
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <h1 class="app-title">Kalkulator 3D</h1>
+      <button type="button" class="theme-toggle-btn" id="theme-toggle" aria-label="Ganti Tema">
+        🌙 Gelap
+      </button>
+    </header>
+
+    <!-- PANEL 1: KALKULATOR -->
+    <main class="tab-panel is-active" id="panel-kalkulator">
+      <!-- Sakelar Mode Kalkulator (Terpisah dari Tema!) -->
+      <div class="mode-bar" role="tablist" aria-label="Mode Kalkulator">
+        <button type="button" class="mode-pill is-active" data-mode="desimal">Desimal</button>
+        <button type="button" class="mode-pill" data-mode="scientific">Scientific</button>
+        <button type="button" class="mode-pill" data-mode="hex">HEX (64-bit)</button>
+      </div>
+
+      <div class="calc-screen">
+        <div class="screen-meta">
+          <span id="mode-badge">DESIMAL</span>
+          <span id="angle-badge">DEG</span>
+        </div>
+        <div class="calc-expr" id="calc-expr"></div>
+        <div class="calc-val" id="calc-val">0</div>
+        <div class="bit-grid" id="bit-grid" aria-label="Bit Grid 64-bit"></div>
+      </div>
+
+      <!-- 1. Keypad DESIMAL (Default - Normal & Bisa Koma) -->
+      <div class="keypad-grid keypad-desimal" id="dec-keypad">
+        <button type="button" class="tkey fn-act span2" data-d="clr">AC</button>
+        <button type="button" class="tkey fn-act" data-d="del">DEL</button>
+        <button type="button" class="tkey op" data-d="/">÷</button>
+
+        <button type="button" class="tkey num" data-d="7">7</button>
+        <button type="button" class="tkey num" data-d="8">8</button>
+        <button type="button" class="tkey num" data-d="9">9</button>
+        <button type="button" class="tkey op" data-d="*">×</button>
+
+        <button type="button" class="tkey num" data-d="4">4</button>
+        <button type="button" class="tkey num" data-d="5">5</button>
+        <button type="button" class="tkey num" data-d="6">6</button>
+        <button type="button" class="tkey op" data-d="-">−</button>
+
+        <button type="button" class="tkey num" data-d="1">1</button>
+        <button type="button" class="tkey num" data-d="2">2</button>
+        <button type="button" class="tkey num" data-d="3">3</button>
+        <button type="button" class="tkey op" data-d="+">+</button>
+
+        <button type="button" class="tkey fn" data-d="neg">±</button>
+        <button type="button" class="tkey num" data-d="0">0</button>
+        <button type="button" class="tkey num" data-d=".">.</button>
+        <button type="button" class="tkey eq" data-d="=">=</button>
+      </div>
+
+      <!-- 2. Keypad SCIENTIFIC -->
+      <div class="keypad-grid keypad-scientific" id="sci-keypad">
+        <button type="button" class="tkey shift" data-s="shift">SHIFT</button>
+        <button type="button" class="tkey fn" data-s="deg">DEG</button>
+        <button type="button" class="tkey fn" data-s="(">(</button>
+        <button type="button" class="tkey fn" data-s=")">)</button>
+        <button type="button" class="tkey fn-act" data-s="del">DEL</button>
+        <button type="button" class="tkey fn-act" data-s="clr">AC</button>
+
+        <button type="button" class="tkey fn" data-s="sin">Sin</button>
+        <button type="button" class="tkey fn" data-s="cos">Cos</button>
+        <button type="button" class="tkey fn" data-s="tan">Tan</button>
+        <button type="button" class="tkey fn" data-s="ln">Ln</button>
+        <button type="button" class="tkey fn" data-s="log">Log</button>
+        <button type="button" class="tkey op" data-s="/">÷</button>
+
+        <button type="button" class="tkey fn" data-s="pi">π</button>
+        <button type="button" class="tkey num" data-s="7">7</button>
+        <button type="button" class="tkey num" data-s="8">8</button>
+        <button type="button" class="tkey num" data-s="9">9</button>
+        <button type="button" class="tkey fn" data-s="sq">x²</button>
+        <button type="button" class="tkey op" data-s="*">×</button>
+
+        <button type="button" class="tkey fn" data-s="pow">xʸ</button>
+        <button type="button" class="tkey num" data-s="4">4</button>
+        <button type="button" class="tkey num" data-s="5">5</button>
+        <button type="button" class="tkey num" data-s="6">6</button>
+        <button type="button" class="tkey fn" data-s="inv">1/x</button>
+        <button type="button" class="tkey op" data-s="-">−</button>
+
+        <button type="button" class="tkey fn" data-s="mod">mod</button>
+        <button type="button" class="tkey num" data-s="1">1</button>
+        <button type="button" class="tkey num" data-s="2">2</button>
+        <button type="button" class="tkey num" data-s="3">3</button>
+        <button type="button" class="tkey fn" data-s="%">%</button>
+        <button type="button" class="tkey op" data-s="+">+</button>
+
+        <button type="button" class="tkey fn" data-s="rand">Rnd</button>
+        <button type="button" class="tkey num span2" data-s="0">0</button>
+        <button type="button" class="tkey num" data-s=".">.</button>
+        <button type="button" class="tkey fn" data-s="neg">±</button>
+        <button type="button" class="tkey eq" data-s="=">=</button>
+      </div>
+
+      <!-- 3. Keypad PROGRAMMER / HEX (64-bit) -->
+      <div class="keypad-grid keypad-hex" id="hex-keypad">
+        <button type="button" class="tkey fn" data-h="rol">RoL</button>
+        <button type="button" class="tkey fn" data-h="ror">RoR</button>
+        <button type="button" class="tkey fn" data-h="and">And</button>
+        <button type="button" class="tkey fn" data-h="or">Or</button>
+        <button type="button" class="tkey fn" data-h="xor">Xor</button>
+        <button type="button" class="tkey fn-act" data-h="clr">AC</button>
+
+        <button type="button" class="tkey hex" data-h="E">E</button>
+        <button type="button" class="tkey hex" data-h="F">F</button>
+        <button type="button" class="tkey num" data-h="7">7</button>
+        <button type="button" class="tkey num" data-h="8">8</button>
+        <button type="button" class="tkey num" data-h="9">9</button>
+        <button type="button" class="tkey fn-act" data-h="del">DEL</button>
+
+        <button type="button" class="tkey hex" data-h="C">C</button>
+        <button type="button" class="tkey hex" data-h="D">D</button>
+        <button type="button" class="tkey num" data-h="4">4</button>
+        <button type="button" class="tkey num" data-h="5">5</button>
+        <button type="button" class="tkey num" data-h="6">6</button>
+        <button type="button" class="tkey op" data-h="*">×</button>
+
+        <button type="button" class="tkey hex" data-h="A">A</button>
+        <button type="button" class="tkey hex" data-h="B">B</button>
+        <button type="button" class="tkey num" data-h="1">1</button>
+        <button type="button" class="tkey num" data-h="2">2</button>
+        <button type="button" class="tkey num" data-h="3">3</button>
+        <button type="button" class="tkey op" data-h="+">+</button>
+
+        <button type="button" class="tkey fn" data-h="not">~</button>
+        <button type="button" class="tkey fn" data-h="shl">«</button>
+        <button type="button" class="tkey fn" data-h="shr">»</button>
+        <button type="button" class="tkey num" data-h="0">0</button>
+        <button type="button" class="tkey op" data-h="-">−</button>
+        <button type="button" class="tkey eq" data-h="=">=</button>
+      </div>
+    </main>
+
+    <!-- PANEL TAMBAHAN -->
+    <section class="tab-panel extra-panel" id="panel-emas">
+      <h2 class="extra-title">Kalkulator Emas</h2>
+      <form class="tool-form" id="emas-form">
+        <label>Berat Emas (gram)<input type="number" id="emas-gram" step="0.01" value="5" required /></label>
+        <label>Harga Beli / gram (Rp)<input type="number" id="emas-beli" step="100" value="1300000" required /></label>
+        <label>Harga Jual / gram (Rp)<input type="number" id="emas-jual" step="100" value="1450000" required /></label>
+        <button type="submit" class="tkey eq tool-submit">Hitung Emas</button>
+      </form>
+      <div class="tool-note" id="emas-detail">Total beli: Rp 6.500.000 • Total jual: Rp 7.250.000</div>
+    </section>
+
+    <section class="tab-panel extra-panel" id="panel-diskon">
+      <h2 class="extra-title">Kalkulator Diskon</h2>
+      <form class="tool-form" id="diskon-form">
+        <label>Harga Awal (Rp)<input type="number" id="diskon-harga" step="100" value="250000" required /></label>
+        <label>Diskon (%)<input type="number" id="diskon-persen" step="0.5" value="20" required /></label>
+        <button type="submit" class="tkey eq tool-submit">Hitung Diskon</button>
+      </form>
+      <div class="tool-note" id="diskon-detail">Hemat: Rp 50.000 • Harga akhir: Rp 200.000</div>
+    </section>
+
+    <section class="tab-panel extra-panel" id="panel-cicilan">
+      <h2 class="extra-title">Kalkulator Cicilan</h2>
+      <form class="tool-form" id="cicilan-form">
+        <label>Pokok Pinjaman (Rp)<input type="number" id="cicilan-pokok" step="1000" value="12000000" required /></label>
+        <div class="two-cols">
+          <label>Bunga / Thn (%)<input type="number" id="cicilan-bunga" step="0.1" value="12" required /></label>
+          <label>Tenor (Bulan)<input type="number" id="cicilan-bulan" step="1" value="12" required /></label>
+        </div>
+        <button type="submit" class="tkey eq tool-submit">Hitung Cicilan</button>
+      </form>
+      <div class="tool-note" id="cicilan-detail">Estimasi cicilan per bulan (bunga flat)</div>
+    </section>
+
+    <section class="tab-panel extra-panel" id="panel-warna">
+      <h2 class="extra-title">Sarang Lebah Warna</h2>
+      <div class="honeycomb-card">
+        <div class="honeycomb-top">
+          <span class="color-swatch-box" id="selected-swatch" style="background:#FFFFFF;"></span>
+          <div class="color-readout">
+            <div class="color-readout-name" id="selected-color-name">Putih</div>
+            <div class="color-readout-hex" id="selected-color-hex">#FFFFFF</div>
+          </div>
+          <button type="button" class="copy-hex-btn" id="copy-hex-btn">Salin</button>
+        </div>
+        <canvas id="honeycomb-canvas" class="honeycomb-canvas"></canvas>
+        <label class="lightness-control">
+          <span>Kecerahan / Gelap-Terang</span>
+          <input type="range" id="lightness-range" min="12" max="92" value="55" />
+        </label>
+      </div>
+    </section>
+
+    <!-- Bottom Navbar -->
+    <nav class="bottom-navbar" aria-label="Navigasi Fitur">
+      <button type="button" class="nav-pill is-active" data-tab="kalkulator">Kalkulator</button>
+      <button type="button" class="nav-pill" data-tab="emas">Emas</button>
+      <button type="button" class="nav-pill" data-tab="diskon">Diskon</button>
+      <button type="button" class="nav-pill" data-tab="cicilan">Cicilan</button>
+      <button type="button" class="nav-pill" data-tab="warna">Warna</button>
+    </nav>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
